@@ -30,6 +30,8 @@ La base H2 es en memoria: los datos se reinician al detener la aplicación.
 ## Documentación de calidad (SQA)
 | Documento | Contenido |
 |---|---|
+| [Diagrama UML](docs/diseno/diagrama-uml.pdf) | Diagrama de clases del diseño inicial |
+| [Ejercicios POO](ejercicios-poo/) | Tres ejercicios de encapsulamiento, herencia y polimorfismo |
 | [Plan de calidad](docs/01-plan-de-calidad.md) | Estándares, herramientas, estrategia de ramas, formato de commits y criterios de aceptación |
 | [Matriz de trazabilidad](docs/02-matriz-de-trazabilidad.md) | Requisito → código → pruebas |
 | [Checklists de revisión](docs/03-checklists-de-revision.md) | Diseño (UML, SOLID) y código |
