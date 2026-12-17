@@ -20,9 +20,9 @@ Estados: ✅ cumple · ❌ no cumple · ⏳ pendiente de verificar
 | D-09 | Bajo acoplamiento: cada capa depende solo de la capa inferior, por interfaces (SOLID: D) | ✅ | Los servicios reciben las interfaces `JpaRepository` por constructor. |
 | D-10 | Interfaces pequeñas y específicas (SOLID: I) | ✅ | Un repositorio por entidad, con solo las consultas que se usan. |
 | D-11 | Todas las entidades del modelo se usan en la API | ❌ | `Administrador` existe como entidad, pero no tiene repositorio, servicio ni endpoints. |
-| D-12 | El diagrama UML coincide con el código | ⏳ | Verificar en el diagrama: el método se llama `mostrarInformacion()`, la clase de usuario es `Lector` y aparecen las relaciones de `Prestamo`. |
+| D-12 | El diagrama UML coincide con el código | ❌ | Las clases, la herencia y las relaciones coinciden, pero varios atributos y métodos no. Ver la sección 3. |
 
-**Resultado:** 10 de 12 cumplen (83,3 %). Un criterio pendiente de verificar.
+**Resultado:** 10 de 12 cumplen (83,3 %).
 
 ## 2. Checklist de código
 
@@ -44,6 +44,21 @@ Estados: ✅ cumple · ❌ no cumple · ⏳ pendiente de verificar
 
 **Resultado:** 13 de 13 cumplen (100 %).
 
+## 3. Comparación del diagrama UML con el código
+Diagrama revisado: `docs/diseno/diagrama-uml.pdf`.
+
+| Clase | Diagrama UML | Código | Coincide |
+|---|---|---|---|
+| `Persona` | Abstracta; `nombre`, `documento`; `mostrarInformacion(): void` | Abstracta; `id`, `nombre`; `mostrarInformacion(): String` | Parcial: `documento` está en `Lector` |
+| `Lector` | Hereda de `Persona`; `correo`; `consultarLibros()` | Hereda de `Persona`; `correo`, `documento` | Parcial: no existe `consultarLibros()` |
+| `Administrador` | Hereda de `Persona`; `cargo`; `gestionarBiblioteca()` | Hereda de `Persona`; sin atributos propios | No: faltan `cargo` y `gestionarBiblioteca()` |
+| `Libro` | `titulo`, `autor`, `cantidadDisponible: int`; `prestarLibro()`, `devolverLibro()` | `id`, `titulo`, `autor`, `categoria`, `isbn`, `disponible: boolean` | Parcial: un ejemplar por libro; prestar y devolver están en `PrestamoService` |
+| `Prestamo` | `fechaPrestamo`, `fechaDevolucion: Date`, `estado: String`; `registrarPrestamo()`, `registrarDevolucion()` | `fechaPrestamo`, `fechaDevolucion: LocalDate`, `devuelto: boolean`; `registrarDevolucion()` | Parcial: el préstamo se registra en el constructor |
+| Relaciones | `Lector` 1 — 0..* `Prestamo`; `Libro` 1 — 0..* `Prestamo` | `@ManyToOne` de `Prestamo` a `Lector` y a `Libro` | Sí |
+| Herencia | `Lector` y `Administrador` heredan de `Persona` abstracta | Igual | Sí |
+
+El diagrama refleja el diseño inicial, el de los ejercicios POO. Durante el desarrollo de la API, el modelo cambió: la disponibilidad pasó a ser un valor por libro y la lógica de préstamo pasó a la capa de servicios.
+
 ## Resumen
 
 | Checklist | Cumplen | Total | Porcentaje |
@@ -54,4 +69,4 @@ Estados: ✅ cumple · ❌ no cumple · ⏳ pendiente de verificar
 
 ## Acciones pendientes
 1. **D-11:** agregar el CRUD de administradores, o documentar que `Administrador` solo existe para demostrar la herencia.
-2. **D-12:** comparar el diagrama UML con el código y actualizarlo.
+2. **D-12:** actualizar el diagrama UML para que refleje el modelo final de la sección 3.
