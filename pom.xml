@@ -7,7 +7,7 @@
     <artifactId>sistema-gestion-biblioteca</artifactId>
     <version>1.0.0</version>
     <name>Sistema de Gestión de Biblioteca</name>
-    <description>API REST para gestión de libros, lectores y préstamos</description>
+    <description>API REST para gestión de libros, lectores, administradores y préstamos</description>
 
     <parent>
         <groupId>org.springframework.boot</groupId>
