@@ -7,7 +7,7 @@
 **Versión evaluada:** rama `main`
 
 ## 1. Resumen
-La API cumple los 8 requisitos funcionales del plan de mejoramiento y los 7 criterios de aceptación del plan de calidad. Se ejecutaron 78 pruebas (45 unitarias y 33 funcionales), todas aprobadas. La capa de servicios tiene 100 % de cobertura de líneas. Durante el proceso se encontraron y corrigieron 7 defectos de código y 3 no conformidades con el plan, y las alertas de análisis estático bajaron de 71 a 0. Quedan 3 acciones de mejora menores, descritas en la sección 7.
+La API cumple los 8 requisitos funcionales del plan de mejoramiento y los 7 criterios de aceptación del plan de calidad. Se ejecutaron 104 pruebas (71 unitarias y 33 funcionales), todas aprobadas. La cobertura de líneas es de 99,1 % en el proyecto y de 100 % en las capas de servicios, controladores y excepciones. Durante el proceso se encontraron y corrigieron 7 defectos de código y 3 no conformidades con el plan, y las alertas de análisis estático bajaron de 71 a 0. Quedan algunas acciones de mejora menores, descritas en la sección 7.
 
 ## 2. Métricas
 
@@ -15,13 +15,13 @@ La API cumple los 8 requisitos funcionales del plan de mejoramiento y los 7 crit
 |---|---|---|---|
 | Cobertura de pruebas, capa de servicios (líneas) | 100 % (87 de 87) | ≥ 70 % | ✅ |
 | Cobertura de pruebas, capa de servicios (ramas) | 94,1 % (32 de 34) | — | — |
-| Cobertura de pruebas, proyecto completo (líneas) | 89,2 % | — | — |
-| Pruebas unitarias ejecutadas y aprobadas | 45 de 45 | 100 % | ✅ |
+| Cobertura de pruebas, proyecto completo (líneas) | 99,1 % | — | — |
+| Pruebas unitarias ejecutadas y aprobadas | 71 de 71 | 100 % | ✅ |
 | Casos funcionales ejecutados y aprobados | 33 de 33 | 100 % | ✅ |
 | Defectos encontrados | 7 de código + 3 no conformidades | — | — |
 | Defectos corregidos | 10 de 10 | 100 % | ✅ |
 | Alertas de análisis estático (Checkstyle) | 71 antes → 0 después | 0 | ✅ |
-| Cumplimiento de los checklists | 88,0 % (22 de 25) | ≥ 85 % | ✅ |
+| Cumplimiento de los checklists | 92,0 % (23 de 25) | ≥ 85 % | ✅ |
 | Requisitos con pruebas (trazabilidad) | 14 de 14 | 100 % | ✅ |
 
 ### Cobertura por capa (JaCoCo)
@@ -29,12 +29,14 @@ La API cumple los 8 requisitos funcionales del plan de mejoramiento y los 7 crit
 | Capa | Instrucciones | Líneas |
 |---|---|---|
 | `service` | 100 % | 87 de 87 |
-| `model` | 96,2 % | 61 de 63 |
-| `exception` | 76,0 % | 19 de 24 |
-| `controller` | 35,6 % | 14 de 28 |
+| `model` | 100 % | 63 de 63 |
+| `exception` | 100 % | 24 de 24 |
+| `controller` | 100 % | 28 de 28 |
 | `dto`, `config` | 100 % | 7 de 7 |
 
-La capa `controller` tiene la cobertura más baja porque solo `LibroController` tiene pruebas con MockMvc. Los otros dos controladores se verifican con los casos de Postman, pero JaCoCo no mide esas pruebas porque se ejecutan contra la aplicación en marcha.
+Las únicas líneas sin cubrir del proyecto están en `BibliotecaApplication.main()`, el método que arranca la aplicación; se verifica con `BibliotecaApplicationTests`, que carga el contexto completo de Spring.
+
+La capa `controller` subió de 35,6 % a 100 % al agregar `LectorControllerTest` y `PrestamoControllerTest` (rama `feature/pruebas-controladores`). Con esas pruebas, la capa `exception` también llegó a 100 %, porque ahora se prueban los errores 405 y 500 y las restricciones de la base de datos.
 
 ## 3. Defectos encontrados y corregidos
 Se detectaron con pruebas negativas contra la API en ejecución. Antes de la corrección, todos devolvían **500 Internal Server Error**.
@@ -76,20 +78,19 @@ Checkstyle se ejecuta en cada `mvn test` y detiene la compilación si aparece un
 
 | N.º | Criterio | Resultado | Estado |
 |---|---|---|---|
-| CA-01 | Pruebas unitarias aprobadas: 100 % | 45 de 45 | ✅ |
+| CA-01 | Pruebas unitarias aprobadas: 100 % | 71 de 71 | ✅ |
 | CA-02 | Cobertura de líneas en servicios ≥ 70 % | 100 % | ✅ |
 | CA-03 | Casos de Postman aprobados: 100 % | 33 de 33 | ✅ |
 | CA-04 | Alertas de Checkstyle: 0 | 0 | ✅ |
 | CA-05 | Ningún error previsible devuelve 500 | 15 casos negativos correctos | ✅ |
 | CA-06 | Requisitos con al menos una prueba: 100 % | 14 de 14 | ✅ |
-| CA-07 | Cumplimiento de checklists ≥ 85 % | 88,0 % | ✅ |
+| CA-07 | Cumplimiento de checklists ≥ 85 % | 92,0 % | ✅ |
 
 ## 7. Limitaciones y acciones de mejora
 1. **`Administrador` sin endpoints.** La entidad demuestra la herencia, pero no se puede administrar desde la API.
-2. **Pruebas de controladores incompletas.** `LectorController` y `PrestamoController` no tienen pruebas con MockMvc.
-3. **Diagrama UML.** Falta confirmar que coincide con el código final (checklist D-12).
-4. **Estrategia de ramas.** El plan de calidad define ramas `feature/*`, pero en la práctica todos los commits se hicieron directamente en `main`. En adelante, cada cambio se hará en su propia rama.
-5. **Persistencia.** La base H2 en memoria se reinicia con cada arranque. Para un uso real habría que pasar a una base persistente, como MySQL o PostgreSQL.
+2. **Diagrama UML.** Falta confirmar que coincide con el código final (checklist D-12).
+3. **Estrategia de ramas.** El plan de calidad define ramas `feature/*`, pero los primeros commits se hicieron directamente en `main`. La estrategia se empezó a aplicar con la rama `feature/pruebas-controladores` y se mantendrá en los próximos cambios.
+4. **Persistencia.** La base H2 en memoria se reinicia con cada arranque. Para un uso real habría que pasar a una base persistente, como MySQL o PostgreSQL.
 
 ## 8. Conclusiones
 - La API cumple los requisitos funcionales del plan y aplica los cuatro pilares de la POO: abstracción con `Persona`, encapsulamiento con atributos privados, herencia con `Lector` y `Administrador`, y polimorfismo con `mostrarInformacion()`.
