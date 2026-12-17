@@ -107,9 +107,9 @@ Un libro no puede tener dos préstamos activos simultáneamente. Al registrar la
 mvn test
 ```
 - `service/*ServiceTest`: reglas de negocio con repositorios simulados (Mockito).
-- `controller/LibroControllerTest`: códigos HTTP y validaciones con MockMvc.
+- `controller/*ControllerTest`: códigos HTTP, validaciones y manejo de errores con MockMvc en los tres controladores.
 - `model/PolimorfismoTest`: comportamiento polimórfico de `Persona`.
-- Reporte de cobertura: `target/site/jacoco/index.html` (capa de servicios: 100 %).
+- Reporte de cobertura: `target/site/jacoco/index.html` (99,1 % de líneas en el proyecto; 100 % en servicios, controladores y excepciones).
 
 ### Funcionales (Postman)
 Importar `postman/Biblioteca.postman_collection.json` en Postman y ejecutarla con el **Collection Runner** con la aplicación corriendo. Incluye 33 casos (CP-01 a CP-33), entre positivos, negativos y de valor límite, cada uno con aserciones automáticas.

@@ -1,7 +1,7 @@
 # Checklists de revisión
 
 **Fecha de revisión:** 2026-12-16
-**Versión revisada:** commit `50c0008` de la rama `main`
+**Versión revisada:** rama `main`, después de integrar `feature/pruebas-controladores`
 
 Estados: ✅ cumple · ❌ no cumple · ⏳ pendiente de verificar
 
@@ -38,21 +38,20 @@ Estados: ✅ cumple · ❌ no cumple · ⏳ pendiente de verificar
 | C-08 | Ningún error previsible devuelve 500 | ✅ | Casos negativos CP-05 a CP-09, CP-14, CP-15, CP-17, CP-18 y CP-22 a CP-26, CP-29 y CP-33. |
 | C-09 | Las operaciones que modifican varias entidades son transaccionales | ✅ | `@Transactional` en `crear` y `devolver` de préstamos y en las eliminaciones. |
 | C-10 | Cada servicio tiene pruebas unitarias | ✅ | `LibroServiceTest`, `LectorServiceTest` y `PrestamoServiceTest` (33 pruebas). |
-| C-11 | Cada controlador tiene pruebas de la capa web | ❌ | Solo `LibroController` tiene pruebas con MockMvc. La capa `controller` tiene 35,6 % de cobertura. |
+| C-11 | Cada controlador tiene pruebas de la capa web | ✅ | `LibroControllerTest`, `LectorControllerTest` y `PrestamoControllerTest` (36 pruebas con MockMvc); capa `controller` con 100 % de cobertura. |
 | C-12 | No hay credenciales reales en el repositorio | ✅ | Solo el usuario `sa` sin contraseña de la base H2 en memoria, de uso local. |
 | C-13 | `.gitignore` excluye los archivos generados | ✅ | `target/`, `.idea/`, `.vscode/` y `*.log`. |
 
-**Resultado:** 12 de 13 cumplen (92,3 %).
+**Resultado:** 13 de 13 cumplen (100 %).
 
 ## Resumen
 
 | Checklist | Cumplen | Total | Porcentaje |
 |---|---|---|---|
 | Diseño | 10 | 12 | 83,3 % |
-| Código | 12 | 13 | 92,3 % |
-| **Total** | **22** | **25** | **88,0 %** |
+| Código | 13 | 13 | 100 % |
+| **Total** | **23** | **25** | **92,0 %** |
 
 ## Acciones pendientes
 1. **D-11:** agregar el CRUD de administradores, o documentar que `Administrador` solo existe para demostrar la herencia.
 2. **D-12:** comparar el diagrama UML con el código y actualizarlo.
-3. **C-11:** agregar pruebas con MockMvc para `LectorController` y `PrestamoController`.

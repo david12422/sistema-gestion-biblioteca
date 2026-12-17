@@ -77,13 +77,15 @@ Tipos: **P** positiva · **N** negativa · **L** valor límite
 | **Total** | **33** | **33** |
 
 ## Pruebas unitarias
-Además de estos casos, `mvn test` ejecuta 45 pruebas automatizadas, todas aprobadas:
+Además de estos casos, `mvn test` ejecuta 71 pruebas automatizadas, todas aprobadas:
 
 | Clase de prueba | Pruebas | Qué verifica |
 |---|---|---|
 | `LibroServiceTest` | 11 | Reglas de libros: ISBN duplicado, disponibles y eliminación con préstamos |
 | `LectorServiceTest` | 10 | Reglas de lectores: correo y documento duplicados, eliminación con préstamos |
 | `PrestamoServiceTest` | 12 | Disponibilidad, devolución y consultas de préstamos |
-| `LibroControllerTest` | 10 | Códigos HTTP y validaciones con MockMvc |
+| `LibroControllerTest` | 12 | CRUD de libros: códigos HTTP y validaciones con MockMvc |
+| `LectorControllerTest` | 12 | CRUD de lectores, duplicados, error 500 sin detalles internos y método no permitido (405) |
+| `PrestamoControllerTest` | 12 | Préstamos, devoluciones, consultas y parámetros faltantes o no numéricos |
 | `PolimorfismoTest` | 1 | `mostrarInformacion()` en `Lector` y `Administrador` |
 | `BibliotecaApplicationTests` | 1 | El contexto de Spring arranca |
