@@ -20,7 +20,7 @@ Estados: ✅ cumple · ❌ no cumple · ⏳ pendiente de verificar
 | D-09 | Bajo acoplamiento: cada capa depende solo de la capa inferior, por interfaces (SOLID: D) | ✅ | Los servicios reciben las interfaces `JpaRepository` por constructor. |
 | D-10 | Interfaces pequeñas y específicas (SOLID: I) | ✅ | Un repositorio por entidad, con solo las consultas que se usan. |
 | D-11 | Todas las entidades del modelo se usan en la API | ❌ | `Administrador` existe como entidad, pero no tiene repositorio, servicio ni endpoints. |
-| D-12 | El diagrama UML coincide con el código | ❌ | Las clases, la herencia y las relaciones coinciden, pero varios atributos y métodos no. Ver la sección 3. |
+| D-12 | El diagrama UML coincide con el código | ⏳ | El diagrama inicial (`diagrama-uml.pdf`) no coincide; ver la sección 3. El diagrama actualizado está en `docs/diseno/diagrama-clases.puml` y falta generar su imagen. |
 
 **Resultado:** 10 de 12 cumplen (83,3 %).
 
@@ -69,4 +69,4 @@ El diagrama refleja el diseño inicial, el de los ejercicios POO. Durante el des
 
 ## Acciones pendientes
 1. **D-11:** agregar el CRUD de administradores, o documentar que `Administrador` solo existe para demostrar la herencia.
-2. **D-12:** actualizar el diagrama UML para que refleje el modelo final de la sección 3.
+2. **D-12:** generar la imagen de `docs/diseno/diagrama-clases.puml` y agregarla al repositorio.

@@ -88,7 +88,7 @@ Checkstyle se ejecuta en cada `mvn test` y detiene la compilación si aparece un
 
 ## 7. Limitaciones y acciones de mejora
 1. **`Administrador` sin endpoints.** La entidad demuestra la herencia, pero no se puede administrar desde la API.
-2. **Diagrama UML desactualizado.** El diagrama (`docs/diseno/diagrama-uml.pdf`) refleja el diseño inicial. Las clases, la herencia y las relaciones coinciden con el código, pero varios atributos y métodos cambiaron durante el desarrollo (checklist D-12, sección 3).
+2. **Diagrama UML.** El diagrama inicial (`docs/diseno/diagrama-uml.pdf`) no coincide con el código en varios atributos y métodos (checklist D-12, sección 3). El diagrama actualizado está en `docs/diseno/diagrama-clases.puml`; falta generar su imagen.
 3. **Estrategia de ramas.** El plan de calidad define ramas `feature/*`, pero los primeros commits se hicieron directamente en `main`. La estrategia se empezó a aplicar con la rama `feature/pruebas-controladores` y se mantendrá en los próximos cambios.
 4. **Persistencia.** La base H2 en memoria se reinicia con cada arranque. Para un uso real habría que pasar a una base persistente, como MySQL o PostgreSQL.
 
