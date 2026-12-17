@@ -90,7 +90,7 @@ Tipos: **P** positiva · **N** negativa · **L** valor límite
 | **Total** | **41** | **41** |
 
 ## Pruebas unitarias
-Además de estos casos, `mvn test` ejecuta 89 pruebas automatizadas, todas aprobadas:
+Además de estos casos, `mvn test` ejecuta 93 pruebas automatizadas, todas aprobadas:
 
 | Clase de prueba | Pruebas | Qué verifica |
 |---|---|---|
@@ -104,3 +104,4 @@ Además de estos casos, `mvn test` ejecuta 89 pruebas automatizadas, todas aprob
 | `AdministradorControllerTest` | 10 | CRUD de administradores: códigos HTTP y validaciones con MockMvc |
 | `PolimorfismoTest` | 1 | `mostrarInformacion()` en `Lector` y `Administrador` |
 | `BibliotecaApplicationTests` | 1 | El contexto de Spring arranca |
+| `DatosInicialesTest` | 4 | `data.sql`: carga de los datos de ejemplo, tildes y continuidad de los IDs |

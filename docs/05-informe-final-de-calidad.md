@@ -7,7 +7,7 @@
 **Versión evaluada:** rama `main`
 
 ## 1. Resumen
-La API cumple los 8 requisitos funcionales del plan de mejoramiento, incluye el CRUD de administradores y cumple los 7 criterios de aceptación del plan de calidad. Se ejecutaron 130 pruebas (89 unitarias y 41 funcionales), todas aprobadas. La cobertura de líneas es de 99,2 % en el proyecto y de 100 % en las capas de servicios, controladores y excepciones. Durante el proceso se encontraron y corrigieron 7 defectos de código y 4 no conformidades con el plan, y las alertas de análisis estático bajaron de 71 a 0. Quedan algunas acciones de mejora menores, descritas en la sección 8.
+La API cumple los 8 requisitos funcionales del plan de mejoramiento, incluye el CRUD de administradores y cumple los 7 criterios de aceptación del plan de calidad. Se ejecutaron 134 pruebas (93 unitarias y 41 funcionales), todas aprobadas. La cobertura de líneas es de 99,2 % en el proyecto y de 100 % en las capas de servicios, controladores y excepciones. Durante el proceso se encontraron y corrigieron 7 defectos de código y 4 no conformidades con el plan, y las alertas de análisis estático bajaron de 71 a 0. Quedan algunas acciones de mejora menores, descritas en la sección 8.
 
 ## 2. Métricas
 
@@ -16,7 +16,7 @@ La API cumple los 8 requisitos funcionales del plan de mejoramiento, incluye el 
 | Cobertura de pruebas, capa de servicios (líneas) | 100 % (105 de 105) | ≥ 70 % | ✅ |
 | Cobertura de pruebas, capa de servicios (ramas) | 94,7 % (36 de 38) | — | — |
 | Cobertura de pruebas, proyecto completo (líneas) | 99,2 % | — | — |
-| Pruebas unitarias ejecutadas y aprobadas | 89 de 89 | 100 % | ✅ |
+| Pruebas unitarias ejecutadas y aprobadas | 93 de 93 | 100 % | ✅ |
 | Casos funcionales ejecutados y aprobados | 41 de 41 | 100 % | ✅ |
 | Defectos encontrados | 7 de código + 4 no conformidades | — | — |
 | Defectos corregidos | 11 de 11 | 100 % | ✅ |
@@ -82,7 +82,7 @@ Checkstyle se ejecuta en cada `mvn test` y detiene la compilación si aparece un
 
 | N.º | Criterio | Resultado | Estado |
 |---|---|---|---|
-| CA-01 | Pruebas unitarias aprobadas: 100 % | 89 de 89 | ✅ |
+| CA-01 | Pruebas unitarias aprobadas: 100 % | 93 de 93 | ✅ |
 | CA-02 | Cobertura de líneas en servicios ≥ 70 % | 100 % | ✅ |
 | CA-03 | Casos de Postman aprobados: 100 % | 41 de 41 | ✅ |
 | CA-04 | Alertas de Checkstyle: 0 | 0 | ✅ |

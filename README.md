@@ -27,6 +27,18 @@ La aplicación inicia en `http://localhost:8080`.
 
 La base H2 es en memoria: los datos se reinician al detener la aplicación.
 
+### Datos de ejemplo
+Al arrancar, `src/main/resources/data.sql` carga datos de ejemplo para poder probar la API de inmediato:
+
+| Tabla | Datos | IDs |
+|---|---|---|
+| Libros | 7 libros; *Rayuela* y *Ficciones* están prestados | 1 a 7 |
+| Lectores | Carlos Pérez, María Rodríguez, Andrés Martínez y Sofía Ramírez | 1 a 4 |
+| Administradores | Ana Gómez (Coordinadora) y Luis Herrera (Auxiliar de biblioteca) | 5 y 6 |
+| Préstamos | 2 activos y 2 devueltos | 1 a 4 |
+
+Lectores y administradores comparten la numeración porque ambos heredan de `Persona`. Los registros nuevos continúan después de los datos de ejemplo: el siguiente libro recibe el id 8, la siguiente persona el 7 y el siguiente préstamo el 5. El script solo se ejecuta con bases embebidas (H2), nunca contra una base externa.
+
 ## Documentación de calidad (SQA)
 | Documento | Contenido |
 |---|---|
@@ -110,10 +122,10 @@ Ejemplo POST:
 Un libro no puede tener dos préstamos activos simultáneamente. Al registrar la devolución vuelve a estar disponible.
 
 ## Ejemplo de flujo
-1. Crear un libro con `POST /api/libros`.
-2. Crear un lector con `POST /api/lectores`.
-3. Crear un préstamo con `POST /api/prestamos?libroId=1&lectorId=1`.
-4. Devolverlo con `PUT /api/prestamos/1/devolver`.
+1. Crear un libro con `POST /api/libros` (recibe el id 8).
+2. Crear un lector con `POST /api/lectores` (recibe el id 7).
+3. Crear un préstamo con `POST /api/prestamos?libroId=8&lectorId=7` (recibe el id 5).
+4. Devolverlo con `PUT /api/prestamos/5/devolver`.
 
 ## Pilares POO
 ![Diagrama de clases](docs/diseno/diagrama-clases.png)
