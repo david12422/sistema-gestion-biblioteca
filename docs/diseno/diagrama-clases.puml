@@ -1,0 +1,71 @@
+@startuml diagrama-clases
+' Diagrama de clases del modelo final del Sistema de Gestión de Biblioteca.
+' Refleja el código de src/main/java/com/sena/biblioteca/model.
+' Los getters y setters se omiten para que el diagrama sea legible.
+
+title Sistema de Gestión de Biblioteca
+
+skinparam classAttributeIconSize 12
+skinparam shadowing false
+hide empty members
+
+abstract class Persona {
+  - id: Long
+  - nombre: String
+  # Persona(nombre: String)
+  + {abstract} mostrarInformacion(): String
+}
+
+class Lector {
+  - correo: String
+  - documento: String
+  + Lector(nombre: String, correo: String, documento: String)
+  + mostrarInformacion(): String
+}
+
+class Administrador {
+  + Administrador(nombre: String)
+  + mostrarInformacion(): String
+}
+
+class Libro {
+  - id: Long
+  - titulo: String
+  - autor: String
+  - categoria: String
+  - isbn: String
+  - disponible: boolean = true
+}
+
+class Prestamo {
+  - id: Long
+  - fechaPrestamo: LocalDate
+  - fechaDevolucion: LocalDate
+  - devuelto: boolean = false
+  + Prestamo(libro: Libro, lector: Lector)
+  + registrarDevolucion(): void
+}
+
+Persona <|-- Lector
+Persona <|-- Administrador
+
+Lector "1" -- "0..*" Prestamo : realiza >
+Libro "1" -- "0..*" Prestamo : corresponde a <
+
+note bottom of Persona
+  Abstracción: no se puede instanciar.
+  Polimorfismo: cada subclase implementa
+  mostrarInformacion() a su manera.
+end note
+
+note right of Libro
+  Un libro tiene un solo ejemplar.
+  Solo puede tener un préstamo activo.
+end note
+
+note bottom of Prestamo
+  El préstamo se registra al crearlo.
+  registrarDevolucion() fija la fecha
+  de devolución y marca devuelto = true.
+end note
+@enduml

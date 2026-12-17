@@ -20,9 +20,9 @@ Estados: ✅ cumple · ❌ no cumple · ⏳ pendiente de verificar
 | D-09 | Bajo acoplamiento: cada capa depende solo de la capa inferior, por interfaces (SOLID: D) | ✅ | Los servicios reciben las interfaces `JpaRepository` por constructor. |
 | D-10 | Interfaces pequeñas y específicas (SOLID: I) | ✅ | Un repositorio por entidad, con solo las consultas que se usan. |
 | D-11 | Todas las entidades del modelo se usan en la API | ❌ | `Administrador` existe como entidad, pero no tiene repositorio, servicio ni endpoints. |
-| D-12 | El diagrama UML coincide con el código | ❌ | Las clases, la herencia y las relaciones coinciden, pero varios atributos y métodos no. Ver la sección 3. |
+| D-12 | El diagrama UML coincide con el código | ✅ | El diagrama actualizado (`docs/diseno/diagrama-clases.png`) refleja el modelo final. El diagrama inicial (`diagrama-uml.pdf`) se conserva como registro del diseño original; sus diferencias están en la sección 3. |
 
-**Resultado:** 10 de 12 cumplen (83,3 %).
+**Resultado:** 11 de 12 cumplen (91,7 %).
 
 ## 2. Checklist de código
 
@@ -45,7 +45,7 @@ Estados: ✅ cumple · ❌ no cumple · ⏳ pendiente de verificar
 **Resultado:** 13 de 13 cumplen (100 %).
 
 ## 3. Comparación del diagrama UML con el código
-Diagrama revisado: `docs/diseno/diagrama-uml.pdf`.
+Diagrama revisado: `docs/diseno/diagrama-uml.pdf`. Estas diferencias se corrigieron en el diagrama actualizado, `docs/diseno/diagrama-clases.png`, generado desde `diagrama-clases.puml`.
 
 | Clase | Diagrama UML | Código | Coincide |
 |---|---|---|---|
@@ -63,10 +63,9 @@ El diagrama refleja el diseño inicial, el de los ejercicios POO. Durante el des
 
 | Checklist | Cumplen | Total | Porcentaje |
 |---|---|---|---|
-| Diseño | 10 | 12 | 83,3 % |
+| Diseño | 11 | 12 | 91,7 % |
 | Código | 13 | 13 | 100 % |
-| **Total** | **23** | **25** | **92,0 %** |
+| **Total** | **24** | **25** | **96,0 %** |
 
 ## Acciones pendientes
 1. **D-11:** agregar el CRUD de administradores, o documentar que `Administrador` solo existe para demostrar la herencia.
-2. **D-12:** actualizar el diagrama UML para que refleje el modelo final de la sección 3.
