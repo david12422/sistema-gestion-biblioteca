@@ -105,6 +105,19 @@ mvn test
 ### Funcionales (Postman)
 Importar `postman/Biblioteca.postman_collection.json` en Postman y ejecutarla con el **Collection Runner** con la aplicación corriendo. Incluye 33 casos (CP-01 a CP-33), entre positivos, negativos y de valor límite, cada uno con aserciones automáticas.
 
+## Análisis estático (Checkstyle)
+Las reglas del estándar de codificación están en `config/checkstyle/checkstyle.xml`: nombres, importaciones sin `*`, Javadoc en clases públicas, llaves, espacios, encapsulamiento y longitud de métodos. Checkstyle se ejecuta automáticamente en cada `mvn test` y detiene la compilación si encuentra alertas. Para ejecutarlo solo:
+```bash
+mvn checkstyle:check
+```
+
+| Medición | Alertas |
+|---|---|
+| Antes de las correcciones | 71 (44 LeftCurly, 17 MissingJavadocType, 10 AvoidStarImport) |
+| Después de las correcciones | 0 |
+
+Los reportes están en `docs/evidencias/`.
+
 ## Códigos de error
 | Código | Cuándo |
 |---|---|

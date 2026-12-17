@@ -21,7 +21,9 @@ public class LectorService {
         this.prestamoRepository = prestamoRepository;
     }
 
-    public List<Lector> listar() { return repository.findAll(); }
+    public List<Lector> listar() {
+        return repository.findAll();
+    }
 
     public Lector obtener(Long id) {
         return repository.findById(id)

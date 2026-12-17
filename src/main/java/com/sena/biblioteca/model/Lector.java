@@ -1,9 +1,12 @@
 package com.sena.biblioteca.model;
 
-import jakarta.persistence.*;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 
+/** Herencia: persona registrada que puede tomar libros en préstamo. */
 @Entity
 @Table(name = "lectores")
 public class Lector extends Persona {
@@ -16,7 +19,8 @@ public class Lector extends Persona {
     @Column(nullable = false, unique = true, length = 30)
     private String documento;
 
-    protected Lector() {}
+    protected Lector() {
+    }
 
     public Lector(String nombre, String correo, String documento) {
         super(nombre);
@@ -29,8 +33,19 @@ public class Lector extends Persona {
         return "Lector: " + getNombre() + " (" + correo + ")";
     }
 
-    public String getCorreo() { return correo; }
-    public void setCorreo(String correo) { this.correo = correo; }
-    public String getDocumento() { return documento; }
-    public void setDocumento(String documento) { this.documento = documento; }
+    public String getCorreo() {
+        return correo;
+    }
+
+    public void setCorreo(String correo) {
+        this.correo = correo;
+    }
+
+    public String getDocumento() {
+        return documento;
+    }
+
+    public void setDocumento(String documento) {
+        this.documento = documento;
+    }
 }

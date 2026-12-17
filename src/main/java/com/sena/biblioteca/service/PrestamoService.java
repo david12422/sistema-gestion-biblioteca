@@ -2,27 +2,37 @@ package com.sena.biblioteca.service;
 
 import com.sena.biblioteca.exception.ConflictoException;
 import com.sena.biblioteca.exception.RecursoNoEncontradoException;
-import com.sena.biblioteca.model.*;
-import com.sena.biblioteca.repository.*;
+import com.sena.biblioteca.model.Lector;
+import com.sena.biblioteca.model.Libro;
+import com.sena.biblioteca.model.Prestamo;
+import com.sena.biblioteca.repository.LectorRepository;
+import com.sena.biblioteca.repository.LibroRepository;
+import com.sena.biblioteca.repository.PrestamoRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
 
+/** Reglas de negocio para préstamos: disponibilidad, devolución y consultas. */
 @Service
 public class PrestamoService {
     private final PrestamoRepository prestamoRepository;
     private final LibroRepository libroRepository;
     private final LectorRepository lectorRepository;
 
-    public PrestamoService(PrestamoRepository p, LibroRepository l, LectorRepository r) {
-        this.prestamoRepository = p;
-        this.libroRepository = l;
-        this.lectorRepository = r;
+    public PrestamoService(PrestamoRepository prestamoRepository, LibroRepository libroRepository,
+                           LectorRepository lectorRepository) {
+        this.prestamoRepository = prestamoRepository;
+        this.libroRepository = libroRepository;
+        this.lectorRepository = lectorRepository;
     }
 
-    public List<Prestamo> listar() { return prestamoRepository.findAll(); }
+    public List<Prestamo> listar() {
+        return prestamoRepository.findAll();
+    }
 
-    public List<Prestamo> listarActivos() { return prestamoRepository.findByDevueltoFalse(); }
+    public List<Prestamo> listarActivos() {
+        return prestamoRepository.findByDevueltoFalse();
+    }
 
     public List<Prestamo> listarPorLector(Long lectorId) {
         if (!lectorRepository.existsById(lectorId)) {

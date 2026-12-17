@@ -1,0 +1,5 @@
+Checkstyle - reporte DESPUÉS de las correcciones (2026-12-16)
+Total de alertas: 0
+
+[INFO] You have 0 Checkstyle violations.
+[INFO] BUILD SUCCESS
