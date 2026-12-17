@@ -25,7 +25,7 @@ public class Lector extends Persona {
     }
 
     @Override
-    public String descripcion() {
+    public String mostrarInformacion() {
         return "Lector: " + getNombre() + " (" + correo + ")";
     }
 

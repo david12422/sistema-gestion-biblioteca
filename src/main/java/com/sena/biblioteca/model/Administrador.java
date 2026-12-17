@@ -13,7 +13,7 @@ public class Administrador extends Persona {
     }
 
     @Override
-    public String descripcion() {
+    public String mostrarInformacion() {
         return "Administrador: " + getNombre();
     }
 }

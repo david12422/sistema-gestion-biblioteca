@@ -19,7 +19,8 @@ public abstract class Persona {
         this.nombre = nombre;
     }
 
-    public abstract String descripcion();
+    /** Polimorfismo: cada subclase muestra su información de forma distinta. */
+    public abstract String mostrarInformacion();
 
     public Long getId() { return id; }
     public String getNombre() { return nombre; }
