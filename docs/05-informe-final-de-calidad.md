@@ -7,7 +7,7 @@
 **Versión evaluada:** rama `main`
 
 ## 1. Resumen
-La API cumple los 8 requisitos funcionales del plan de mejoramiento y los 7 criterios de aceptación del plan de calidad. Se ejecutaron 104 pruebas (71 unitarias y 33 funcionales), todas aprobadas. La cobertura de líneas es de 99,1 % en el proyecto y de 100 % en las capas de servicios, controladores y excepciones. Durante el proceso se encontraron y corrigieron 7 defectos de código y 3 no conformidades con el plan, y las alertas de análisis estático bajaron de 71 a 0. Quedan algunas acciones de mejora menores, descritas en la sección 7.
+La API cumple los 8 requisitos funcionales del plan de mejoramiento y los 7 criterios de aceptación del plan de calidad. Se ejecutaron 104 pruebas (71 unitarias y 33 funcionales), todas aprobadas. La cobertura de líneas es de 99,1 % en el proyecto y de 100 % en las capas de servicios, controladores y excepciones. Durante el proceso se encontraron y corrigieron 7 defectos de código y 3 no conformidades con el plan, y las alertas de análisis estático bajaron de 71 a 0. Quedan algunas acciones de mejora menores, descritas en la sección 8.
 
 ## 2. Métricas
 
@@ -21,7 +21,7 @@ La API cumple los 8 requisitos funcionales del plan de mejoramiento y los 7 crit
 | Defectos encontrados | 7 de código + 3 no conformidades | — | — |
 | Defectos corregidos | 10 de 10 | 100 % | ✅ |
 | Alertas de análisis estático (Checkstyle) | 71 antes → 0 después | 0 | ✅ |
-| Cumplimiento de los checklists | 92,0 % (23 de 25) | ≥ 85 % | ✅ |
+| Cumplimiento de los checklists | 96,0 % (24 de 25) | ≥ 85 % | ✅ |
 | Requisitos con pruebas (trazabilidad) | 14 de 14 | 100 % | ✅ |
 
 ### Cobertura por capa (JaCoCo)
@@ -63,7 +63,10 @@ Se detectaron con pruebas negativas contra la API en ejecución. Antes de la cor
 | NC-02 | Solo se podían listar todos los préstamos (funcionalidad 8) | `GET /api/prestamos/activos` y `GET /api/prestamos/lector/{lectorId}` | `e56f2df` |
 | NC-03 | El método polimórfico se llamaba `descripcion()` y no `mostrarInformacion()` | Método renombrado | `6741a9d` |
 
-## 5. Análisis estático
+## 5. Diseño
+El diagrama UML inicial (`docs/diseno/diagrama-uml.pdf`) reflejaba el diseño de los ejercicios POO: coincidían las clases, la herencia y las relaciones, pero no varios atributos y métodos. Se actualizó el diagrama para que refleje el modelo final del código (`docs/diseno/diagrama-clases.png`, generado desde `diagrama-clases.puml`). El detalle de la comparación está en la sección 3 de los checklists.
+
+## 6. Análisis estático
 
 | Regla de Checkstyle | Antes | Después | Corrección |
 |---|---|---|---|
@@ -74,7 +77,7 @@ Se detectaron con pruebas negativas contra la API en ejecución. Antes de la cor
 
 Checkstyle se ejecuta en cada `mvn test` y detiene la compilación si aparece una alerta nueva. Los reportes están en `docs/evidencias/`. Commits `2687309` (línea base) y `50c0008` (correcciones).
 
-## 6. Criterios de aceptación
+## 7. Criterios de aceptación
 
 | N.º | Criterio | Resultado | Estado |
 |---|---|---|---|
@@ -84,15 +87,14 @@ Checkstyle se ejecuta en cada `mvn test` y detiene la compilación si aparece un
 | CA-04 | Alertas de Checkstyle: 0 | 0 | ✅ |
 | CA-05 | Ningún error previsible devuelve 500 | 15 casos negativos correctos | ✅ |
 | CA-06 | Requisitos con al menos una prueba: 100 % | 14 de 14 | ✅ |
-| CA-07 | Cumplimiento de checklists ≥ 85 % | 92,0 % | ✅ |
+| CA-07 | Cumplimiento de checklists ≥ 85 % | 96,0 % | ✅ |
 
-## 7. Limitaciones y acciones de mejora
+## 8. Limitaciones y acciones de mejora
 1. **`Administrador` sin endpoints.** La entidad demuestra la herencia, pero no se puede administrar desde la API.
-2. **Diagrama UML.** El diagrama inicial (`docs/diseno/diagrama-uml.pdf`) no coincide con el código en varios atributos y métodos (checklist D-12, sección 3). El diagrama actualizado está en `docs/diseno/diagrama-clases.puml`; falta generar su imagen.
-3. **Estrategia de ramas.** El plan de calidad define ramas `feature/*`, pero los primeros commits se hicieron directamente en `main`. La estrategia se empezó a aplicar con la rama `feature/pruebas-controladores` y se mantendrá en los próximos cambios.
-4. **Persistencia.** La base H2 en memoria se reinicia con cada arranque. Para un uso real habría que pasar a una base persistente, como MySQL o PostgreSQL.
+2. **Estrategia de ramas.** El plan de calidad define ramas `feature/*`, pero los primeros commits se hicieron directamente en `main`. La estrategia se empezó a aplicar con la rama `feature/pruebas-controladores` y se mantendrá en los próximos cambios.
+3. **Persistencia.** La base H2 en memoria se reinicia con cada arranque. Para un uso real habría que pasar a una base persistente, como MySQL o PostgreSQL.
 
-## 8. Conclusiones
+## 9. Conclusiones
 - La API cumple los requisitos funcionales del plan y aplica los cuatro pilares de la POO: abstracción con `Persona`, encapsulamiento con atributos privados, herencia con `Lector` y `Administrador`, y polimorfismo con `mostrarInformacion()`.
 - Las pruebas negativas fueron la actividad más útil del proceso: detectaron 7 defectos que las pruebas del caso feliz no mostraban.
 - Las pruebas automatizadas, la cobertura y Checkstyle quedaron integrados en `mvn test`, así que cualquier cambio futuro que rompa una regla de negocio o el estándar de codificación se detecta antes de integrarlo.

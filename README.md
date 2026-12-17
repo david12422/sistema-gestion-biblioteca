@@ -30,7 +30,7 @@ La base H2 es en memoria: los datos se reinician al detener la aplicación.
 ## Documentación de calidad (SQA)
 | Documento | Contenido |
 |---|---|
-| [Diagrama de clases actualizado](docs/diseno/diagrama-clases.puml) | Código PlantUML del modelo final |
+| [Diagrama de clases](docs/diseno/diagrama-clases.png) | Modelo final ([SVG](docs/diseno/diagrama-clases.svg), [fuente PlantUML](docs/diseno/diagrama-clases.puml)) |
 | [Diagrama UML inicial](docs/diseno/diagrama-uml.pdf) | Diagrama de clases del diseño inicial |
 | [Ejercicios POO](ejercicios-poo/) | Tres ejercicios de encapsulamiento, herencia y polimorfismo |
 | [Plan de calidad](docs/01-plan-de-calidad.md) | Estándares, herramientas, estrategia de ramas, formato de commits y criterios de aceptación |
@@ -98,6 +98,8 @@ Un libro no puede tener dos préstamos activos simultáneamente. Al registrar la
 4. Devolverlo con `PUT /api/prestamos/1/devolver`.
 
 ## Pilares POO
+![Diagrama de clases](docs/diseno/diagrama-clases.png)
+
 - **Abstracción:** `Persona` es una clase abstracta.
 - **Encapsulamiento:** atributos privados y acceso mediante métodos.
 - **Herencia:** `Lector` y `Administrador` heredan de `Persona`.
