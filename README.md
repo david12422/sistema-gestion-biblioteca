@@ -1,6 +1,6 @@
 # Sistema de Gestión de Biblioteca
 
-API REST desarrollada con Java 17 y Spring Boot 3.4.5. Permite administrar libros, lectores y préstamos.
+API REST desarrollada con Java 17 y Spring Boot 3.4.5. Permite administrar libros, lectores, administradores y préstamos.
 
 ## Requisitos
 - JDK 17 o superior.
@@ -36,7 +36,7 @@ La base H2 es en memoria: los datos se reinician al detener la aplicación.
 | [Plan de calidad](docs/01-plan-de-calidad.md) | Estándares, herramientas, estrategia de ramas, formato de commits y criterios de aceptación |
 | [Matriz de trazabilidad](docs/02-matriz-de-trazabilidad.md) | Requisito → código → pruebas |
 | [Checklists de revisión](docs/03-checklists-de-revision.md) | Diseño (UML, SOLID) y código |
-| [Casos de prueba](docs/04-casos-de-prueba.md) | 33 casos funcionales con resultado esperado y obtenido |
+| [Casos de prueba](docs/04-casos-de-prueba.md) | 41 casos funcionales con resultado esperado y obtenido |
 | [Informe final de calidad](docs/05-informe-final-de-calidad.md) | Métricas, defectos, análisis estático y conclusiones |
 
 ## Endpoints
@@ -79,6 +79,24 @@ Ejemplo POST:
 }
 ```
 
+### Administradores
+| Método | Ruta | Acción |
+|---|---|---|
+| POST | `/api/administradores` | Registrar administrador |
+| GET | `/api/administradores` | Listar administradores |
+| GET | `/api/administradores/{id}` | Consultar administrador |
+| PUT | `/api/administradores/{id}` | Actualizar administrador |
+| DELETE | `/api/administradores/{id}` | Eliminar administrador |
+
+Ejemplo POST:
+```json
+{
+  "nombre": "Ana Gómez",
+  "correo": "ana@example.com",
+  "cargo": "Coordinadora"
+}
+```
+
 ### Préstamos
 | Método | Ruta | Acción |
 |---|---|---|
@@ -114,10 +132,10 @@ mvn test
 - `service/*ServiceTest`: reglas de negocio con repositorios simulados (Mockito).
 - `controller/*ControllerTest`: códigos HTTP, validaciones y manejo de errores con MockMvc en los tres controladores.
 - `model/PolimorfismoTest`: comportamiento polimórfico de `Persona`.
-- Reporte de cobertura: `target/site/jacoco/index.html` (99,1 % de líneas en el proyecto; 100 % en servicios, controladores y excepciones).
+- Reporte de cobertura: `target/site/jacoco/index.html` (99,2 % de líneas en el proyecto; 100 % en servicios, controladores y excepciones).
 
 ### Funcionales (Postman)
-Importar `postman/Biblioteca.postman_collection.json` en Postman y ejecutarla con el **Collection Runner** con la aplicación corriendo. Incluye 33 casos (CP-01 a CP-33), entre positivos, negativos y de valor límite, cada uno con aserciones automáticas.
+Importar `postman/Biblioteca.postman_collection.json` en Postman y ejecutarla con el **Collection Runner** con la aplicación corriendo. Incluye 41 casos (CP-01 a CP-41), entre positivos, negativos y de valor límite, cada uno con aserciones automáticas.
 
 ## Análisis estático (Checkstyle)
 Las reglas del estándar de codificación están en `config/checkstyle/checkstyle.xml`: nombres, importaciones sin `*`, Javadoc en clases públicas, llaves, espacios, encapsulamiento y longitud de métodos. Checkstyle se ejecuta automáticamente en cada `mvn test` y detiene la compilación si encuentra alertas. Para ejecutarlo solo:

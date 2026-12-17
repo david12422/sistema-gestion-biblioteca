@@ -16,6 +16,7 @@ Relaciona cada requisito con el código que lo implementa y con las pruebas que 
 | RF-06 | Gestionar préstamos y devoluciones | `POST /api/prestamos`, `PUT /api/prestamos/{id}/devolver`, `GET /api/prestamos`, `GET /api/prestamos/{id}` | `PrestamoController` / `PrestamoService.crear`, `devolver`, `listar`, `obtener` | `PrestamoServiceTest.crearPrestamoMarcaLibroNoDisponible`, `devolverRegistraFechaYLiberaLibro`, `devolverDosVecesLanzaConflicto`, `listarDevuelvePrestamos`, `obtenerInexistenteLanzaNoEncontrado`, `crearConLibroInexistenteLanzaNoEncontrado`, `crearConLectorInexistenteLanzaNoEncontrado`; `PrestamoControllerTest.crearResponde201`, `devolverResponde200`, `devolverDosVecesResponde409` | CP-16, CP-19 a CP-22, CP-24 |
 | RF-07 | Validar la disponibilidad de los libros | `POST /api/prestamos` | `PrestamoService.crear` | `PrestamoServiceTest.crearConLibroNoDisponibleLanzaConflicto`, `crearConPrestamoActivoLanzaConflicto` | CP-17 |
 | RF-08 | Consultar préstamos (activos y por lector) | `GET /api/prestamos/activos`, `GET /api/prestamos/lector/{lectorId}` | `PrestamoController.listarActivos`, `listarPorLector` / `PrestamoService` | `PrestamoServiceTest.listarActivosDevuelvePrestamosNoDevueltos`, `listarPorLectorDevuelveSusPrestamos`, `listarPorLectorInexistenteLanzaNoEncontrado`; `PrestamoControllerTest.listarActivosResponde200`, `listarPorLectorResponde200` | CP-31, CP-32, CP-33 |
+| RF-09 | Administrar los administradores de la biblioteca (registrar, consultar, actualizar y eliminar) | `POST`, `GET`, `PUT`, `DELETE /api/administradores` | `AdministradorController` / `AdministradorService` | `AdministradorServiceTest` (8 pruebas); `AdministradorControllerTest` (10 pruebas) | CP-34 a CP-41 |
 
 ## Requisitos no funcionales
 
@@ -29,6 +30,6 @@ Relaciona cada requisito con el código que lo implementa y con las pruebas que 
 | RNF-06 | Cumplir el estándar de codificación | `config/checkstyle/checkstyle.xml` | `mvn checkstyle:check` (0 alertas) | — |
 
 ## Cobertura de la matriz
-- **Requisitos:** 14 (8 funcionales y 6 no funcionales).
-- **Requisitos con al menos una prueba automatizada:** 14 de 14 (100 %).
-- **Casos de Postman asociados a un requisito:** 33 de 33.
+- **Requisitos:** 15 (9 funcionales y 6 no funcionales). RF-09 no estaba en el plan original; se agregó para completar el modelo.
+- **Requisitos con al menos una prueba automatizada:** 15 de 15 (100 %).
+- **Casos de Postman asociados a un requisito:** 41 de 41.

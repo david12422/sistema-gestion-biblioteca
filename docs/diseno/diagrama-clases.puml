@@ -24,7 +24,9 @@ class Lector {
 }
 
 class Administrador {
-  + Administrador(nombre: String)
+  - correo: String
+  - cargo: String
+  + Administrador(nombre: String, correo: String, cargo: String)
   + mostrarInformacion(): String
 }
 
