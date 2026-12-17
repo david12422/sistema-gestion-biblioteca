@@ -49,6 +49,22 @@ class LibroControllerTest {
     }
 
     @Test
+    void obtenerResponde200() throws Exception {
+        when(service.obtener(1L)).thenReturn(libro());
+        mvc.perform(get("/api/libros/1"))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.autor").value("Cortázar"));
+    }
+
+    @Test
+    void actualizarResponde200() throws Exception {
+        when(service.actualizar(org.mockito.ArgumentMatchers.eq(1L), any(LibroRequest.class))).thenReturn(libro());
+        mvc.perform(put("/api/libros/1").contentType(MediaType.APPLICATION_JSON)
+                .content("{\"titulo\":\"Rayuela\",\"autor\":\"Cortázar\",\"categoria\":\"Novela\"}"))
+            .andExpect(status().isOk());
+    }
+
+    @Test
     void crearValidoResponde201() throws Exception {
         when(service.crear(any(LibroRequest.class))).thenReturn(libro());
         mvc.perform(post("/api/libros").contentType(MediaType.APPLICATION_JSON)
