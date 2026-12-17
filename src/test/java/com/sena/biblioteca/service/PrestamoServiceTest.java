@@ -46,6 +46,26 @@ class PrestamoServiceTest {
     }
 
     @Test
+    void listarActivosDevuelvePrestamosNoDevueltos() {
+        when(prestamoRepository.findByDevueltoFalse()).thenReturn(List.of(new Prestamo(libro, lector)));
+        assertThat(service.listarActivos()).allMatch(p -> !p.isDevuelto());
+    }
+
+    @Test
+    void listarPorLectorDevuelveSusPrestamos() {
+        when(lectorRepository.existsById(1L)).thenReturn(true);
+        when(prestamoRepository.findByLectorId(1L)).thenReturn(List.of(new Prestamo(libro, lector)));
+        assertThat(service.listarPorLector(1L)).hasSize(1);
+    }
+
+    @Test
+    void listarPorLectorInexistenteLanzaNoEncontrado() {
+        when(lectorRepository.existsById(9L)).thenReturn(false);
+        assertThatThrownBy(() -> service.listarPorLector(9L)).isInstanceOf(RecursoNoEncontradoException.class);
+        verify(prestamoRepository, never()).findByLectorId(any());
+    }
+
+    @Test
     void crearPrestamoMarcaLibroNoDisponible() {
         when(libroRepository.findById(1L)).thenReturn(Optional.of(libro));
         when(lectorRepository.findById(1L)).thenReturn(Optional.of(lector));

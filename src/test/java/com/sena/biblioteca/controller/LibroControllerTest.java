@@ -41,6 +41,14 @@ class LibroControllerTest {
     }
 
     @Test
+    void listarDisponiblesResponde200() throws Exception {
+        when(service.listarDisponibles()).thenReturn(List.of(libro()));
+        mvc.perform(get("/api/libros/disponibles"))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$[0].disponible").value(true));
+    }
+
+    @Test
     void crearValidoResponde201() throws Exception {
         when(service.crear(any(LibroRequest.class))).thenReturn(libro());
         mvc.perform(post("/api/libros").contentType(MediaType.APPLICATION_JSON)

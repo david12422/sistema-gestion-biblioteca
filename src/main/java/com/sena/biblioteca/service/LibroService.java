@@ -23,6 +23,8 @@ public class LibroService {
 
     public List<Libro> listar() { return libroRepository.findAll(); }
 
+    public List<Libro> listarDisponibles() { return libroRepository.findByDisponibleTrue(); }
+
     public Libro obtener(Long id) {
         return libroRepository.findById(id)
             .orElseThrow(() -> new RecursoNoEncontradoException("Libro no encontrado: " + id));

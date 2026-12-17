@@ -13,6 +13,10 @@ public class PrestamoController {
     public PrestamoController(PrestamoService service) { this.service = service; }
 
     @GetMapping public List<Prestamo> listar() { return service.listar(); }
+    @GetMapping("/activos") public List<Prestamo> listarActivos() { return service.listarActivos(); }
+    @GetMapping("/lector/{lectorId}") public List<Prestamo> listarPorLector(@PathVariable Long lectorId) {
+        return service.listarPorLector(lectorId);
+    }
     @GetMapping("/{id}") public Prestamo obtener(@PathVariable Long id) { return service.obtener(id); }
     @PostMapping @ResponseStatus(HttpStatus.CREATED)
     public Prestamo crear(@RequestParam Long libroId, @RequestParam Long lectorId) {

@@ -15,6 +15,7 @@ public class LibroController {
     public LibroController(LibroService service) { this.service = service; }
 
     @GetMapping public List<Libro> listar() { return service.listar(); }
+    @GetMapping("/disponibles") public List<Libro> listarDisponibles() { return service.listarDisponibles(); }
     @GetMapping("/{id}") public Libro obtener(@PathVariable Long id) { return service.obtener(id); }
     @PostMapping @ResponseStatus(HttpStatus.CREATED)
     public Libro crear(@Valid @RequestBody LibroRequest request) { return service.crear(request); }

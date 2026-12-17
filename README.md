@@ -34,6 +34,7 @@ La base H2 es en memoria: los datos se reinician al detener la aplicación.
 |---|---|---|
 | POST | `/api/libros` | Crear libro |
 | GET | `/api/libros` | Listar libros |
+| GET | `/api/libros/disponibles` | Listar solo libros disponibles |
 | GET | `/api/libros/{id}` | Consultar libro |
 | PUT | `/api/libros/{id}` | Actualizar libro |
 | DELETE | `/api/libros/{id}` | Eliminar libro |
@@ -71,6 +72,8 @@ Ejemplo POST:
 |---|---|---|
 | POST | `/api/prestamos?libroId=1&lectorId=1` | Crear préstamo |
 | GET | `/api/prestamos` | Listar préstamos |
+| GET | `/api/prestamos/activos` | Listar préstamos no devueltos |
+| GET | `/api/prestamos/lector/{lectorId}` | Listar préstamos de un lector |
 | GET | `/api/prestamos/{id}` | Consultar préstamo |
 | PUT | `/api/prestamos/{id}/devolver` | Registrar devolución |
 
@@ -85,8 +88,8 @@ Un libro no puede tener dos préstamos activos simultáneamente. Al registrar la
 ## Pilares POO
 - **Abstracción:** `Persona` es una clase abstracta.
 - **Encapsulamiento:** atributos privados y acceso mediante métodos.
-- **Herencia:** `Lector` hereda de `Persona`.
-- **Polimorfismo:** `Lector` sobrescribe `descripcion()`.
+- **Herencia:** `Lector` y `Administrador` heredan de `Persona`.
+- **Polimorfismo:** `Lector` y `Administrador` sobrescriben `mostrarInformacion()`.
 
 ## Pruebas
 
@@ -100,7 +103,7 @@ mvn test
 - Reporte de cobertura: `target/site/jacoco/index.html` (capa de servicios: 100 %).
 
 ### Funcionales (Postman)
-Importar `postman/Biblioteca.postman_collection.json` en Postman y ejecutarla con el **Collection Runner** con la aplicación corriendo. Incluye 29 casos (CP-01 a CP-29), entre positivos, negativos y de valor límite, cada uno con aserciones automáticas.
+Importar `postman/Biblioteca.postman_collection.json` en Postman y ejecutarla con el **Collection Runner** con la aplicación corriendo. Incluye 33 casos (CP-01 a CP-33), entre positivos, negativos y de valor límite, cada uno con aserciones automáticas.
 
 ## Códigos de error
 | Código | Cuándo |

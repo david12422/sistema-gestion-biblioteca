@@ -1,7 +1,7 @@
 {
   "info": {
     "name": "Sistema de Gestión de Biblioteca",
-    "description": "Pruebas funcionales de la API (CP-01 a CP-29). Ejecutar en orden con el Collection Runner. Requiere la aplicación corriendo en http://localhost:8080. Cada ejecución genera ISBN, correo y documento únicos, así que se puede repetir sin reiniciar la app.",
+    "description": "Pruebas funcionales de la API (CP-01 a CP-33). Ejecutar en orden con el Collection Runner. Requiere la aplicación corriendo en http://localhost:8080. Cada ejecución genera ISBN, correo y documento únicos, así que se puede repetir sin reiniciar la app.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
@@ -309,6 +309,48 @@
             "pm.test('Código HTTP 404', () => pm.response.to.have.status(404));"
           ] } }],
           "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/no-existe" }
+        }
+      ]
+    },
+    {
+      "name": "5. Consultas",
+      "item": [
+        {
+          "name": "CP-30 Listar libros disponibles",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Código HTTP 200', () => pm.response.to.have.status(200));",
+            "const lista = pm.response.json();",
+            "pm.test('Todos están disponibles', () => pm.expect(lista.every(l => l.disponible)).to.be.true);",
+            "pm.test('Incluye el libro devuelto', () => pm.expect(lista.map(l => l.id)).to.include(Number(pm.collectionVariables.get('libroId'))));"
+          ] } }],
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/libros/disponibles" }
+        },
+        {
+          "name": "CP-31 Listar préstamos activos",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Código HTTP 200', () => pm.response.to.have.status(200));",
+            "const lista = pm.response.json();",
+            "pm.test('Ninguno está devuelto', () => pm.expect(lista.every(p => !p.devuelto)).to.be.true);",
+            "pm.test('No incluye el préstamo devuelto', () => pm.expect(lista.map(p => p.id)).to.not.include(Number(pm.collectionVariables.get('prestamoId'))));"
+          ] } }],
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/prestamos/activos" }
+        },
+        {
+          "name": "CP-32 Listar préstamos de un lector",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Código HTTP 200', () => pm.response.to.have.status(200));",
+            "const lista = pm.response.json();",
+            "pm.test('Tiene un préstamo', () => pm.expect(lista).to.have.lengthOf(1));",
+            "pm.test('Es del lector consultado', () => pm.expect(lista[0].lector.id).to.eql(Number(pm.collectionVariables.get('lectorId'))));"
+          ] } }],
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/prestamos/lector/{{lectorId}}" }
+        },
+        {
+          "name": "CP-33 Préstamos de lector inexistente (negativa)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Código HTTP 404', () => pm.response.to.have.status(404));"
+          ] } }],
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/prestamos/lector/999999" }
         }
       ]
     }

@@ -22,6 +22,15 @@ public class PrestamoService {
 
     public List<Prestamo> listar() { return prestamoRepository.findAll(); }
 
+    public List<Prestamo> listarActivos() { return prestamoRepository.findByDevueltoFalse(); }
+
+    public List<Prestamo> listarPorLector(Long lectorId) {
+        if (!lectorRepository.existsById(lectorId)) {
+            throw new RecursoNoEncontradoException("Lector no encontrado: " + lectorId);
+        }
+        return prestamoRepository.findByLectorId(lectorId);
+    }
+
     public Prestamo obtener(Long id) {
         return prestamoRepository.findById(id)
             .orElseThrow(() -> new RecursoNoEncontradoException("Préstamo no encontrado: " + id));

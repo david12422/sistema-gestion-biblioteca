@@ -33,6 +33,13 @@ class LibroServiceTest {
     }
 
     @Test
+    void listarDisponiblesSoloDevuelveLibrosDisponibles() {
+        when(libroRepository.findByDisponibleTrue()).thenReturn(List.of(new Libro()));
+        assertThat(service.listarDisponibles()).hasSize(1);
+        verify(libroRepository, never()).findAll();
+    }
+
+    @Test
     void crearGuardaLibroDisponible() {
         when(libroRepository.existsByIsbn("978")).thenReturn(false);
         when(libroRepository.save(any(Libro.class))).thenAnswer(i -> i.getArgument(0));
