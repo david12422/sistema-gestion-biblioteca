@@ -1,0 +1,316 @@
+{
+  "info": {
+    "name": "Sistema de Gestión de Biblioteca",
+    "description": "Pruebas funcionales de la API (CP-01 a CP-29). Ejecutar en orden con el Collection Runner. Requiere la aplicación corriendo en http://localhost:8080. Cada ejecución genera ISBN, correo y documento únicos, así que se puede repetir sin reiniciar la app.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "libroId", "value": "" },
+    { "key": "lectorId", "value": "" },
+    { "key": "prestamoId", "value": "" },
+    { "key": "libroTemp", "value": "" },
+    { "key": "isbn", "value": "" },
+    { "key": "correo", "value": "" },
+    { "key": "documento", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1. Libros",
+      "item": [
+        {
+          "name": "CP-01 Crear libro",
+          "event": [
+            { "listen": "prerequest", "script": { "type": "text/javascript", "exec": [
+              "const s = Date.now();",
+              "pm.collectionVariables.set('isbn', 'ISBN-' + s);",
+              "pm.collectionVariables.set('correo', 'laura' + s + '@example.com');",
+              "pm.collectionVariables.set('documento', 'DOC-' + s);"
+            ] } },
+            { "listen": "test", "script": { "type": "text/javascript", "exec": [
+              "pm.test('Código HTTP 201', () => pm.response.to.have.status(201));",
+              "const j = pm.response.json();",
+              "pm.collectionVariables.set('libroId', j.id);",
+              "pm.test('El libro queda disponible', () => pm.expect(j.disponible).to.be.true);"
+            ] } }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"titulo\": \"Cien años de soledad\",\n  \"autor\": \"Gabriel García Márquez\",\n  \"categoria\": \"Novela\",\n  \"isbn\": \"{{isbn}}\"\n}" },
+            "url": "{{baseUrl}}/api/libros"
+          }
+        },
+        {
+          "name": "CP-02 Listar libros",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Código HTTP 200', () => pm.response.to.have.status(200));",
+            "pm.test('Devuelve una lista', () => pm.expect(pm.response.json()).to.be.an('array'));"
+          ] } }],
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/libros" }
+        },
+        {
+          "name": "CP-03 Consultar libro por ID",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Código HTTP 200', () => pm.response.to.have.status(200));",
+            "pm.test('ID correcto', () => pm.expect(pm.response.json().id).to.eql(Number(pm.collectionVariables.get('libroId'))));"
+          ] } }],
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/libros/{{libroId}}" }
+        },
+        {
+          "name": "CP-04 Actualizar libro",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Código HTTP 200', () => pm.response.to.have.status(200));",
+            "pm.test('Categoría actualizada', () => pm.expect(pm.response.json().categoria).to.eql('Realismo mágico'));"
+          ] } }],
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"titulo\": \"Cien años de soledad\",\n  \"autor\": \"Gabriel García Márquez\",\n  \"categoria\": \"Realismo mágico\",\n  \"isbn\": \"{{isbn}}\"\n}" },
+            "url": "{{baseUrl}}/api/libros/{{libroId}}"
+          }
+        },
+        {
+          "name": "CP-05 Libro con campos vacíos (negativa)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Código HTTP 400', () => pm.response.to.have.status(400));",
+            "pm.test('Mensaje de validación', () => pm.expect(pm.response.json().mensaje).to.include('titulo'));"
+          ] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"titulo\": \"\",\n  \"autor\": \"\",\n  \"categoria\": \"\"\n}" },
+            "url": "{{baseUrl}}/api/libros"
+          }
+        },
+        {
+          "name": "CP-06 Título de 151 caracteres (valor límite)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Código HTTP 400', () => pm.response.to.have.status(400));"
+          ] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"titulo\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\n  \"autor\": \"A\",\n  \"categoria\": \"C\"\n}" },
+            "url": "{{baseUrl}}/api/libros"
+          }
+        },
+        {
+          "name": "CP-07 ISBN duplicado (negativa)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Código HTTP 409', () => pm.response.to.have.status(409));"
+          ] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"titulo\": \"Otro libro\",\n  \"autor\": \"Otro autor\",\n  \"categoria\": \"Novela\",\n  \"isbn\": \"{{isbn}}\"\n}" },
+            "url": "{{baseUrl}}/api/libros"
+          }
+        },
+        {
+          "name": "CP-08 Libro inexistente (negativa)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Código HTTP 404', () => pm.response.to.have.status(404));"
+          ] } }],
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/libros/999999" }
+        },
+        {
+          "name": "CP-09 ID no numérico (negativa)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Código HTTP 400', () => pm.response.to.have.status(400));"
+          ] } }],
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/libros/abc" }
+        }
+      ]
+    },
+    {
+      "name": "2. Lectores",
+      "item": [
+        {
+          "name": "CP-10 Registrar lector",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Código HTTP 201', () => pm.response.to.have.status(201));",
+            "pm.collectionVariables.set('lectorId', pm.response.json().id);"
+          ] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"nombre\": \"Laura Gómez\",\n  \"correo\": \"{{correo}}\",\n  \"documento\": \"{{documento}}\"\n}" },
+            "url": "{{baseUrl}}/api/lectores"
+          }
+        },
+        {
+          "name": "CP-11 Listar lectores",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Código HTTP 200', () => pm.response.to.have.status(200));"
+          ] } }],
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/lectores" }
+        },
+        {
+          "name": "CP-12 Consultar lector por ID",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Código HTTP 200', () => pm.response.to.have.status(200));"
+          ] } }],
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/lectores/{{lectorId}}" }
+        },
+        {
+          "name": "CP-13 Actualizar lector",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Código HTTP 200', () => pm.response.to.have.status(200));",
+            "pm.test('Nombre actualizado', () => pm.expect(pm.response.json().nombre).to.eql('Laura Gómez Ruiz'));"
+          ] } }],
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"nombre\": \"Laura Gómez Ruiz\",\n  \"correo\": \"{{correo}}\",\n  \"documento\": \"{{documento}}\"\n}" },
+            "url": "{{baseUrl}}/api/lectores/{{lectorId}}"
+          }
+        },
+        {
+          "name": "CP-14 Correo inválido (negativa)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Código HTTP 400', () => pm.response.to.have.status(400));"
+          ] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"nombre\": \"Pedro\",\n  \"correo\": \"correo-malo\",\n  \"documento\": \"555\"\n}" },
+            "url": "{{baseUrl}}/api/lectores"
+          }
+        },
+        {
+          "name": "CP-15 Documento duplicado (negativa)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Código HTTP 409', () => pm.response.to.have.status(409));"
+          ] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"nombre\": \"Otra persona\",\n  \"correo\": \"otro{{documento}}@example.com\",\n  \"documento\": \"{{documento}}\"\n}" },
+            "url": "{{baseUrl}}/api/lectores"
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Préstamos",
+      "item": [
+        {
+          "name": "CP-16 Crear préstamo",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Código HTTP 201', () => pm.response.to.have.status(201));",
+            "const j = pm.response.json();",
+            "pm.collectionVariables.set('prestamoId', j.id);",
+            "pm.test('El libro queda no disponible', () => pm.expect(j.libro.disponible).to.be.false);"
+          ] } }],
+          "request": { "method": "POST", "header": [], "url": "{{baseUrl}}/api/prestamos?libroId={{libroId}}&lectorId={{lectorId}}" }
+        },
+        {
+          "name": "CP-17 Prestar libro ya prestado (negativa)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Código HTTP 409', () => pm.response.to.have.status(409));"
+          ] } }],
+          "request": { "method": "POST", "header": [], "url": "{{baseUrl}}/api/prestamos?libroId={{libroId}}&lectorId={{lectorId}}" }
+        },
+        {
+          "name": "CP-18 Eliminar libro con préstamo activo (negativa)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Código HTTP 409', () => pm.response.to.have.status(409));"
+          ] } }],
+          "request": { "method": "DELETE", "header": [], "url": "{{baseUrl}}/api/libros/{{libroId}}" }
+        },
+        {
+          "name": "CP-19 Listar préstamos",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Código HTTP 200', () => pm.response.to.have.status(200));"
+          ] } }],
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/prestamos" }
+        },
+        {
+          "name": "CP-20 Consultar préstamo por ID",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Código HTTP 200', () => pm.response.to.have.status(200));"
+          ] } }],
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/prestamos/{{prestamoId}}" }
+        },
+        {
+          "name": "CP-21 Registrar devolución",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Código HTTP 200', () => pm.response.to.have.status(200));",
+            "const j = pm.response.json();",
+            "pm.test('Préstamo devuelto', () => pm.expect(j.devuelto).to.be.true);",
+            "pm.test('El libro vuelve a estar disponible', () => pm.expect(j.libro.disponible).to.be.true);"
+          ] } }],
+          "request": { "method": "PUT", "header": [], "url": "{{baseUrl}}/api/prestamos/{{prestamoId}}/devolver" }
+        },
+        {
+          "name": "CP-22 Devolver dos veces (negativa)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Código HTTP 409', () => pm.response.to.have.status(409));"
+          ] } }],
+          "request": { "method": "PUT", "header": [], "url": "{{baseUrl}}/api/prestamos/{{prestamoId}}/devolver" }
+        },
+        {
+          "name": "CP-23 Préstamo sin parámetros (negativa)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Código HTTP 400', () => pm.response.to.have.status(400));"
+          ] } }],
+          "request": { "method": "POST", "header": [], "url": "{{baseUrl}}/api/prestamos" }
+        },
+        {
+          "name": "CP-24 Préstamo con libro inexistente (negativa)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Código HTTP 404', () => pm.response.to.have.status(404));"
+          ] } }],
+          "request": { "method": "POST", "header": [], "url": "{{baseUrl}}/api/prestamos?libroId=999999&lectorId={{lectorId}}" }
+        }
+      ]
+    },
+    {
+      "name": "4. Eliminación",
+      "item": [
+        {
+          "name": "CP-25 Eliminar libro con historial (negativa)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Código HTTP 409', () => pm.response.to.have.status(409));"
+          ] } }],
+          "request": { "method": "DELETE", "header": [], "url": "{{baseUrl}}/api/libros/{{libroId}}" }
+        },
+        {
+          "name": "CP-26 Eliminar lector con préstamos (negativa)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Código HTTP 409', () => pm.response.to.have.status(409));"
+          ] } }],
+          "request": { "method": "DELETE", "header": [], "url": "{{baseUrl}}/api/lectores/{{lectorId}}" }
+        },
+        {
+          "name": "CP-27 Crear libro temporal",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Código HTTP 201', () => pm.response.to.have.status(201));",
+            "pm.collectionVariables.set('libroTemp', pm.response.json().id);"
+          ] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"titulo\": \"Libro temporal\",\n  \"autor\": \"Autor\",\n  \"categoria\": \"Prueba\"\n}" },
+            "url": "{{baseUrl}}/api/libros"
+          }
+        },
+        {
+          "name": "CP-28 Eliminar libro sin préstamos",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Código HTTP 204', () => pm.response.to.have.status(204));"
+          ] } }],
+          "request": { "method": "DELETE", "header": [], "url": "{{baseUrl}}/api/libros/{{libroTemp}}" }
+        },
+        {
+          "name": "CP-29 Ruta inexistente (negativa)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Código HTTP 404', () => pm.response.to.have.status(404));"
+          ] } }],
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/no-existe" }
+        }
+      ]
+    }
+  ]
+}
