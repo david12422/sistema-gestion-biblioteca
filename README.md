@@ -27,6 +27,15 @@ La aplicación inicia en `http://localhost:8080`.
 
 La base H2 es en memoria: los datos se reinician al detener la aplicación.
 
+## Documentación de calidad (SQA)
+| Documento | Contenido |
+|---|---|
+| [Plan de calidad](docs/01-plan-de-calidad.md) | Estándares, herramientas, estrategia de ramas, formato de commits y criterios de aceptación |
+| [Matriz de trazabilidad](docs/02-matriz-de-trazabilidad.md) | Requisito → código → pruebas |
+| [Checklists de revisión](docs/03-checklists-de-revision.md) | Diseño (UML, SOLID) y código |
+| [Casos de prueba](docs/04-casos-de-prueba.md) | 33 casos funcionales con resultado esperado y obtenido |
+| [Informe final de calidad](docs/05-informe-final-de-calidad.md) | Métricas, defectos, análisis estático y conclusiones |
+
 ## Endpoints
 
 ### Libros
