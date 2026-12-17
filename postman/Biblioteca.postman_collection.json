@@ -1,7 +1,7 @@
 {
   "info": {
     "name": "Sistema de Gestión de Biblioteca",
-    "description": "Pruebas funcionales de la API (CP-01 a CP-33). Ejecutar en orden con el Collection Runner. Requiere la aplicación corriendo en http://localhost:8080. Cada ejecución genera ISBN, correo y documento únicos, así que se puede repetir sin reiniciar la app.",
+    "description": "Pruebas funcionales de la API (CP-01 a CP-41). Ejecutar en orden con el Collection Runner. Requiere la aplicación corriendo en http://localhost:8080. Cada ejecución genera ISBN, correo y documento únicos, así que se puede repetir sin reiniciar la app.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
@@ -10,6 +10,7 @@
     { "key": "lectorId", "value": "" },
     { "key": "prestamoId", "value": "" },
     { "key": "libroTemp", "value": "" },
+    { "key": "adminId", "value": "" },
     { "key": "isbn", "value": "" },
     { "key": "correo", "value": "" },
     { "key": "documento", "value": "" }
@@ -351,6 +352,93 @@
             "pm.test('Código HTTP 404', () => pm.response.to.have.status(404));"
           ] } }],
           "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/prestamos/lector/999999" }
+        }
+      ]
+    },
+    {
+      "name": "6. Administradores",
+      "item": [
+        {
+          "name": "CP-34 Registrar administrador",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Código HTTP 201', () => pm.response.to.have.status(201));",
+            "const j = pm.response.json();",
+            "pm.collectionVariables.set('adminId', j.id);",
+            "pm.test('Cargo registrado', () => pm.expect(j.cargo).to.eql('Coordinadora'));"
+          ] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"nombre\": \"Ana Gómez\",\n  \"correo\": \"admin{{documento}}@example.com\",\n  \"cargo\": \"Coordinadora\"\n}" },
+            "url": "{{baseUrl}}/api/administradores"
+          }
+        },
+        {
+          "name": "CP-35 Listar administradores",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Código HTTP 200', () => pm.response.to.have.status(200));",
+            "pm.test('Incluye el administrador creado', () => pm.expect(pm.response.json().map(a => a.id)).to.include(Number(pm.collectionVariables.get('adminId'))));"
+          ] } }],
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/administradores" }
+        },
+        {
+          "name": "CP-36 Consultar administrador por ID",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Código HTTP 200', () => pm.response.to.have.status(200));"
+          ] } }],
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/administradores/{{adminId}}" }
+        },
+        {
+          "name": "CP-37 Actualizar administrador",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Código HTTP 200', () => pm.response.to.have.status(200));",
+            "pm.test('Cargo actualizado', () => pm.expect(pm.response.json().cargo).to.eql('Directora'));"
+          ] } }],
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"nombre\": \"Ana Gómez\",\n  \"correo\": \"admin{{documento}}@example.com\",\n  \"cargo\": \"Directora\"\n}" },
+            "url": "{{baseUrl}}/api/administradores/{{adminId}}"
+          }
+        },
+        {
+          "name": "CP-38 Administrador con cargo vacío (negativa)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Código HTTP 400', () => pm.response.to.have.status(400));",
+            "pm.test('Mensaje de validación', () => pm.expect(pm.response.json().mensaje).to.include('cargo'));"
+          ] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"nombre\": \"Pedro\",\n  \"correo\": \"pedro@example.com\",\n  \"cargo\": \"\"\n}" },
+            "url": "{{baseUrl}}/api/administradores"
+          }
+        },
+        {
+          "name": "CP-39 Correo de administrador duplicado (negativa)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Código HTTP 409', () => pm.response.to.have.status(409));"
+          ] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"nombre\": \"Otra persona\",\n  \"correo\": \"admin{{documento}}@example.com\",\n  \"cargo\": \"Auxiliar\"\n}" },
+            "url": "{{baseUrl}}/api/administradores"
+          }
+        },
+        {
+          "name": "CP-40 Eliminar administrador",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Código HTTP 204', () => pm.response.to.have.status(204));"
+          ] } }],
+          "request": { "method": "DELETE", "header": [], "url": "{{baseUrl}}/api/administradores/{{adminId}}" }
+        },
+        {
+          "name": "CP-41 Consultar administrador eliminado (negativa)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Código HTTP 404', () => pm.response.to.have.status(404));"
+          ] } }],
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/administradores/{{adminId}}" }
         }
       ]
     }

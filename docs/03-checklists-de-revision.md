@@ -19,10 +19,10 @@ Estados: ✅ cumple · ❌ no cumple · ⏳ pendiente de verificar
 | D-08 | Las relaciones entre entidades son correctas | ✅ | `Prestamo` → `Libro` y `Prestamo` → `Lector`, ambas `@ManyToOne` obligatorias. |
 | D-09 | Bajo acoplamiento: cada capa depende solo de la capa inferior, por interfaces (SOLID: D) | ✅ | Los servicios reciben las interfaces `JpaRepository` por constructor. |
 | D-10 | Interfaces pequeñas y específicas (SOLID: I) | ✅ | Un repositorio por entidad, con solo las consultas que se usan. |
-| D-11 | Todas las entidades del modelo se usan en la API | ❌ | `Administrador` existe como entidad, pero no tiene repositorio, servicio ni endpoints. |
+| D-11 | Todas las entidades del modelo se usan en la API | ✅ | `Libro`, `Lector`, `Administrador` y `Prestamo` tienen repositorio, servicio y endpoints. |
 | D-12 | El diagrama UML coincide con el código | ✅ | El diagrama actualizado (`docs/diseno/diagrama-clases.png`) refleja el modelo final. El diagrama inicial (`diagrama-uml.pdf`) se conserva como registro del diseño original; sus diferencias están en la sección 3. |
 
-**Resultado:** 11 de 12 cumplen (91,7 %).
+**Resultado:** 12 de 12 cumplen (100 %).
 
 ## 2. Checklist de código
 
@@ -37,8 +37,8 @@ Estados: ✅ cumple · ❌ no cumple · ⏳ pendiente de verificar
 | C-07 | Existen excepciones personalizadas y un manejador central | ✅ | `ConflictoException`, `RecursoNoEncontradoException` y `GlobalExceptionHandler`. |
 | C-08 | Ningún error previsible devuelve 500 | ✅ | Casos negativos CP-05 a CP-09, CP-14, CP-15, CP-17, CP-18 y CP-22 a CP-26, CP-29 y CP-33. |
 | C-09 | Las operaciones que modifican varias entidades son transaccionales | ✅ | `@Transactional` en `crear` y `devolver` de préstamos y en las eliminaciones. |
-| C-10 | Cada servicio tiene pruebas unitarias | ✅ | `LibroServiceTest`, `LectorServiceTest` y `PrestamoServiceTest` (33 pruebas). |
-| C-11 | Cada controlador tiene pruebas de la capa web | ✅ | `LibroControllerTest`, `LectorControllerTest` y `PrestamoControllerTest` (36 pruebas con MockMvc); capa `controller` con 100 % de cobertura. |
+| C-10 | Cada servicio tiene pruebas unitarias | ✅ | `LibroServiceTest`, `LectorServiceTest`, `PrestamoServiceTest` y `AdministradorServiceTest` (41 pruebas). |
+| C-11 | Cada controlador tiene pruebas de la capa web | ✅ | los cuatro controladores (46 pruebas con MockMvc); capa `controller` con 100 % de cobertura. |
 | C-12 | No hay credenciales reales en el repositorio | ✅ | Solo el usuario `sa` sin contraseña de la base H2 en memoria, de uso local. |
 | C-13 | `.gitignore` excluye los archivos generados | ✅ | `target/`, `.idea/`, `.vscode/` y `*.log`. |
 
@@ -63,9 +63,9 @@ El diagrama refleja el diseño inicial, el de los ejercicios POO. Durante el des
 
 | Checklist | Cumplen | Total | Porcentaje |
 |---|---|---|---|
-| Diseño | 11 | 12 | 91,7 % |
+| Diseño | 12 | 12 | 100 % |
 | Código | 13 | 13 | 100 % |
-| **Total** | **24** | **25** | **96,0 %** |
+| **Total** | **25** | **25** | **100 %** |
 
 ## Acciones pendientes
-1. **D-11:** agregar el CRUD de administradores, o documentar que `Administrador` solo existe para demostrar la herencia.
+Ninguna. Todos los criterios se cumplen.

@@ -12,7 +12,7 @@ public class OpenApiConfig {
     public OpenAPI bibliotecaOpenApi() {
         return new OpenAPI().info(new Info()
             .title("Sistema de Gestión de Biblioteca")
-            .description("API REST para administrar libros, lectores y préstamos.")
+            .description("API REST para administrar libros, lectores, administradores y préstamos.")
             .version("1.0.0"));
     }
 }

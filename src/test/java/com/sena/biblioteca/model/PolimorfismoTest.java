@@ -11,9 +11,9 @@ class PolimorfismoTest {
     void cadaPersonaDescribeSuRol() {
         List<Persona> personas = List.of(
             new Lector("Laura", "laura@example.com", "1020"),
-            new Administrador("Carlos"));
+            new Administrador("Carlos", "carlos@example.com", "Coordinador"));
 
         assertThat(personas.get(0).mostrarInformacion()).isEqualTo("Lector: Laura (laura@example.com)");
-        assertThat(personas.get(1).mostrarInformacion()).isEqualTo("Administrador: Carlos");
+        assertThat(personas.get(1).mostrarInformacion()).isEqualTo("Administrador: Carlos - Coordinador");
     }
 }
